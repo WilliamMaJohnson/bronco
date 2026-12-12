@@ -9,7 +9,7 @@ A personal organizer that installs on a phone's home screen as an app. I built i
 **Plain-language assistant, no AI bill.** A command reader that runs on the phone (`src/commands.ts`) turns sentences into actions, and holds a short back-and-forth when it needs more information:
 
 ```
-She:    I need to pick up Max from soccer practice tomorrow at 6pm
+User:   I need to pick up Max from soccer practice tomorrow at 6pm
 Bronco: Before I add it: Pick up Ava from dance and Pick up Max from soccer
         practice are both at 6:00 PM. Add it anyway, or add it at a new time?
         [Add it anyway] [Don't add it] [Add at a new time]
@@ -17,7 +17,7 @@ Bronco: Before I add it: Pick up Ava from dance and Pick up Max from soccer
 
 - **Events, reminders and chores:** "dentist Friday 3pm", "remind me to call mom at 725", "water plants every week at 9am", "swim Friday 4-5pm".
 - **It asks instead of guessing:** AM or PM when a time doesn't say; which event they mean when several match in the next two weeks; whether to save something that overlaps another event.
-- **Timing relative to another event:** "be at his school 30 minutes before his appointment with the doctor" finds the appointment and adds the new event linked to it, so it moves when the appointment moves.
+- **Timing relative to another event:** "be at school 30 minutes before the doctor appointment" finds the appointment and adds the new event linked to it, so it moves when the appointment moves.
 - **Moving and canceling:** "move soccer practice to 6:30pm", "cancel the dentist on Friday". It confirms before deleting.
 - **It learns their habits:** usual times ("At 6:00 PM, like usual?"), then prep steps they add around appointments, and phrases it couldn't understand, listed in Settings so it can be taught. This memory stays on the phone.
 
@@ -39,7 +39,7 @@ Bronco: Before I add it: Pick up Ava from dance and Pick up Max from soccer
 
 ```
 Phone (React PWA)                         Vercel serverless (api/)
-├─ IndexedDB: all her data (Dexie)        ├─ push.ts         stores upcoming reminders
+├─ IndexedDB: all user data (Dexie)       ├─ push.ts         stores upcoming reminders
 ├─ commands.ts: plain-language reader     ├─ push-send.ts    called by QStash at each reminder's time
 ├─ notify.ts: builds the reminder list ─► ├─ _flightwatch.ts looks up flights, alerts on changes
 ├─ conflicts.ts / anchors.ts / memory.ts  ├─ caldav.ts       forwards to iCloud only (Apple blocks
